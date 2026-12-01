@@ -14,6 +14,8 @@ vim.pack.add {
 require('flutter-tools').setup {
   widget_guides = { enabled = true },
   dev_log = { open_cmd = '10split' },
+  -- Use the project's .fvm/flutter_sdk when it has one
+  fvm = true,
   lsp = {
     on_attach = function(_, bufnr)
       local map = function(lhs, rhs, desc) vim.keymap.set('n', lhs, rhs, { buffer = bufnr, desc = desc }) end
@@ -55,8 +57,11 @@ end
 
 -- In a Flutter/Dart project (a pubspec.yaml in the cwd or above), start right
 -- away so typed :Flutter* commands work too, also after `:cd` into one.
+-- Also loads the project's VS Code and IntelliJ run configs into the :FlutterRun picker
 local function start_if_flutter_project()
-  if vim.fs.root(vim.fn.getcwd(), 'pubspec.yaml') then start_flutter_tools() end
+  local root = vim.fs.root(vim.fn.getcwd(), 'pubspec.yaml')
+  require('flutter-tools.config').setup_project(root and require('custom.flutter_run_configs').load(root) or {})
+  if root then start_flutter_tools() end
 end
 start_if_flutter_project()
 vim.api.nvim_create_autocmd('DirChanged', {
