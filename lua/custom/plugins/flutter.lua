@@ -1,4 +1,6 @@
 -- Flutter/Dart tooling: hot reload, outline, devices, DAP, run configs
+if vim.fn.executable 'flutter' == 0 and vim.fn.executable 'fvm' == 0 then return end
+
 local function gh(repo) return 'https://github.com/' .. repo end
 
 -- nvim-dap and nvim-dap-ui are installed by kickstart.plugins.debug
