@@ -19,8 +19,6 @@ require('flutter-tools').setup {
   lsp = {
     on_attach = function(_, bufnr)
       local map = function(lhs, rhs, desc) vim.keymap.set('n', lhs, rhs, { buffer = bufnr, desc = desc }) end
-      map('gd', vim.lsp.buf.definition, 'Go to definition')
-      map('gr', vim.lsp.buf.references, 'References')
       map('<leader>rn', vim.lsp.buf.rename, 'Rename symbol')
       map('<leader>ca', vim.lsp.buf.code_action, 'Code action')
     end,

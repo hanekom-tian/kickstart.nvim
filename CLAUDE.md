@@ -52,5 +52,5 @@ The config tracks upstream kickstart, which uses Neovim 0.12's built-in `vim.pac
 ### Gotchas
 
 - Leader is `<Space>`; `vim.g.have_nerd_font = true`.
-- Keymap overlap to watch for: `<leader>t` is ToggleTerm but is also the prefix for `<leader>th` (inlay hints) and gitsigns' `<leader>tb`/`<leader>tw`, so it waits for `timeoutlen` before it runs; `<leader>d`/`<leader>p`/`<leader>y` are remapped in `extensions/keymaps.lua`; flutter-tools sets its own buffer-local `gd`/`gr`/`<leader>rn`/`<leader>ca`.
+- Keymap overlap to watch for: `<leader>t` is ToggleTerm but is also the prefix for `<leader>th` (inlay hints) and gitsigns' `<leader>tb`/`<leader>tw`, so it waits for `timeoutlen` before it runs; `<leader>d`/`<leader>p`/`<leader>y` are remapped in `extensions/keymaps.lua`; flutter-tools sets its own buffer-local `<leader>rn`/`<leader>ca`.
 - `kickstart.plugins.debug` asks mason-nvim-dap to install `delve`, which needs Go; without Go it retries (and logs) on every startup.
