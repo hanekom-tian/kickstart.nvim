@@ -1,7 +1,6 @@
--- IDE pack: Flutter tooling plus JetBrains-ish quality-of-life plugins
+-- Flutter/Dart tooling: hot reload, outline, devices, DAP, run configs
 local function gh(repo) return 'https://github.com/' .. repo end
 
--- Flutter/Dart: hot reload, outline, devices, DAP
 -- nvim-dap and nvim-dap-ui are installed by kickstart.plugins.debug
 vim.pack.add {
   gh 'nvim-lua/plenary.nvim',
@@ -116,23 +115,6 @@ vim.keymap.set('n', '<leader>Fo', flutter 'FlutterOutlineToggle', { desc = 'Flut
 vim.keymap.set('n', '<leader>Fl', flutter 'FlutterLogToggle', { desc = 'Flutter: Toggle log' })
 vim.keymap.set('n', '<leader>Fc', flutter 'FlutterCommands', { desc = 'Flutter: All commands' })
 
--- Problems panel (like IntelliJ’s “Problems” / “Inspection Results”)
-vim.pack.add { gh 'folke/trouble.nvim' }
-require('trouble').setup {}
-vim.keymap.set('n', '<leader>xx', '<cmd>Trouble diagnostics toggle<cr>', { desc = 'Diagnostics (workspace)' })
-vim.keymap.set('n', '<leader>xX', '<cmd>Trouble diagnostics toggle filter.buf=0<cr>', { desc = 'Diagnostics (file)' })
-vim.keymap.set('n', '<leader>xq', '<cmd>Trouble quickfix toggle<cr>', { desc = 'Quickfix' })
-vim.keymap.set('n', 'gR', '<cmd>Trouble lsp toggle focus=false win.position=right<cr>', { desc = 'LSP references' })
-
--- Toggle terminal (tool windows)
-vim.pack.add { { src = gh 'akinsho/toggleterm.nvim', version = vim.version.range '*' } }
-require('toggleterm').setup { direction = 'horizontal', size = 12 }
-vim.keymap.set('n', '<leader>t', '<cmd>ToggleTerm<cr>', { desc = 'Toggle terminal' })
-
--- Tasks runner (great with your Makefile targets)
-vim.pack.add { gh 'stevearc/overseer.nvim' }
-require('overseer').setup {}
-
 -- Tests (run nearest/file; show output & summary)
 --  vim.pack.add {
 --    gh 'nvim-lua/plenary.nvim',
@@ -151,12 +133,3 @@ require('overseer').setup {}
 --  vim.keymap.set('n', '<leader>tf', function() neotest.run.run(vim.fn.expand '%') end, { desc = 'Test file' })
 --  vim.keymap.set('n', '<leader>to', function() neotest.output.open { enter = true } end, { desc = 'Test output' })
 --  vim.keymap.set('n', '<leader>ts', function() neotest.summary.toggle() end, { desc = 'Test summary' })
-
--- Small JetBrains-ish quality-of-life
--- (todo-comments.nvim is now set up in init.lua)
-vim.pack.add {
-  { src = gh 'kylechui/nvim-surround', version = vim.version.range '*' }, -- Surround text objects (like IntelliJ's "surround with")
-  gh 'ray-x/lsp_signature.nvim', -- Parameter hints while you type
-}
-require('nvim-surround').setup {}
-require('lsp_signature').setup {}
